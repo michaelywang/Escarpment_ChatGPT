@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escarpment Trail Backpacking Plan | Aug 28–30, 2026</title>
+  <style>
+    :root {
+      --bg: #f5f1e8;
+      --paper: #fffaf0;
+      --ink: #1d2a1f;
+      --muted: #66705f;
+      --green: #2f5f3a;
+      --green-2: #527a52;
+      --gold: #d79c34;
+      --orange: #c65f2b;
+      --red: #9f2d2d;
+      --blue: #2f5e88;
+      --line: rgba(29, 42, 31, 0.16);
+      --shadow: 0 18px 45px rgba(39, 48, 35, 0.16);
+      --radius: 22px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101710;
+        --paper: #182218;
+        --ink: #edf3e7;
+        --muted: #a9b4a4;
+        --green: #7eb77f;
+        --green-2: #9ccb97;
+        --gold: #f0b654;
+        --orange: #e4874e;
+        --red: #ec746e;
+        --blue: #82add4;
+        --line: rgba(237, 243, 231, 0.15);
+        --shadow: 0 18px 45px rgba(0, 0, 0, 0.32);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(215, 156, 52, 0.18), transparent 34rem),
+        linear-gradient(180deg, rgba(47, 95, 58, 0.08), transparent 34rem),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 42px 0 20px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .hero-card, .card, .timeline-card, .decision-card, .mini-card {
+      background: color-mix(in srgb, var(--paper) 92%, transparent);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      padding: clamp(26px, 5vw, 54px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card:after {
+      content: "";
+      position: absolute;
+      right: -120px;
+      top: -120px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: rgba(215, 156, 52, 0.18);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--green);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 6px rgba(215, 156, 52, 0.16);
+    }
+
+    h1 {
+      font-size: clamp(2.35rem, 5vw, 5rem);
+      line-height: 0.95;
+      margin: 0 0 22px;
+      letter-spacing: -0.06em;
+    }
+
+    h2 {
+      font-size: clamp(1.65rem, 3vw, 2.45rem);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      margin: 0 0 18px;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      letter-spacing: -0.015em;
+    }
+
+    p { margin: 0 0 14px; }
+
+    .lead {
+      font-size: clamp(1.05rem, 2vw, 1.32rem);
+      color: var(--muted);
+      max-width: 760px;
+    }
+
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 9px 13px;
+      background: rgba(255, 255, 255, 0.34);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .pill.good { color: var(--green); }
+    .pill.warn { color: var(--orange); }
+    .pill.stop { color: var(--red); }
+
+    .map-card {
+      padding: 20px;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .route-svg {
+      width: 100%;
+      min-height: 330px;
+      border-radius: 18px;
+      background:
+        linear-gradient(135deg, rgba(47, 95, 58, 0.16), rgba(215, 156, 52, 0.08)),
+        repeating-linear-gradient(45deg, transparent 0 14px, rgba(47, 95, 58, 0.045) 14px 15px);
+      border: 1px solid var(--line);
+    }
+
+    .map-note {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+    section {
+      padding: 28px 0;
+    }
+
+    .card, .decision-card, .mini-card {
+      padding: 22px;
+    }
+
+    .metric {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 900;
+      letter-spacing: -0.06em;
+      margin-bottom: 4px;
+    }
+
+    .metric small {
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+      color: var(--muted);
+      font-weight: 750;
+    }
+
+    .muted { color: var(--muted); }
+
+    .banner {
+      background: linear-gradient(135deg, rgba(47, 95, 58, 0.95), rgba(82, 122, 82, 0.96));
+      color: #fffdf1;
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .banner strong {
+      font-size: 1.12rem;
+    }
+
+    .banner .stamp {
+      border: 2px solid rgba(255,255,255,0.56);
+      border-radius: 16px;
+      padding: 12px 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.82rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 18px;
+    }
+
+    .timeline-card {
+      overflow: hidden;
+    }
+
+    .day-head {
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: flex-start;
+      background: rgba(47, 95, 58, 0.08);
+    }
+
+    .day-head .date {
+      font-weight: 900;
+      color: var(--green);
+      letter-spacing: -0.02em;
+    }
+
+    .day-body {
+      padding: 8px 0;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 120px 1fr 120px;
+      gap: 16px;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+    }
+
+    .step:last-child { border-bottom: 0; }
+
+    .time {
+      font-weight: 900;
+      color: var(--green);
+    }
+
+    .tag {
+      display: inline-flex;
+      border-radius: 999px;
+      padding: 5px 9px;
+      background: rgba(215, 156, 52, 0.16);
+      color: var(--gold);
+      font-weight: 850;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      width: max-content;
+    }
+
+    .tag.red { background: rgba(159, 45, 45, 0.13); color: var(--red); }
+    .tag.blue { background: rgba(47, 94, 136, 0.13); color: var(--blue); }
+    .tag.green { background: rgba(47, 95, 58, 0.13); color: var(--green); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      overflow: hidden;
+      border-radius: 16px;
+    }
+
+    th, td {
+      padding: 13px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--green);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(47, 95, 58, 0.08);
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    .decision-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .decision-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .decision-card:before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: var(--green);
+    }
+
+    .decision-card.warn:before { background: var(--orange); }
+    .decision-card.stop:before { background: var(--red); }
+
+    .decision-card .label {
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .callout {
+      border-left: 5px solid var(--gold);
+      padding: 16px 18px;
+      background: rgba(215, 156, 52, 0.10);
+      border-radius: 16px;
+    }
+
+    .callout.red {
+      border-left-color: var(--red);
+      background: rgba(159, 45, 45, 0.10);
+    }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .check {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.23);
+    }
+
+    .box {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid var(--green-2);
+      margin-top: 1px;
+    }
+
+    .footer {
+      padding: 38px 0 52px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .nav a {
+      text-decoration: none;
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 750;
+      background: rgba(255,255,255,0.22);
+    }
+
+    .print-button {
+      appearance: none;
+      border: 0;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: var(--green);
+      color: white;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(47,95,58,0.22);
+    }
+
+    .two-col-list {
+      columns: 2;
+      column-gap: 28px;
+      padding-left: 18px;
+      margin: 0;
+    }
+
+    .two-col-list li { break-inside: avoid; margin-bottom: 8px; }
+
+    @media (max-width: 900px) {
+      .hero, .grid-2, .grid-3, .grid-4, .decision-grid { grid-template-columns: 1fr; }
+      .banner { grid-template-columns: 1fr; }
+      .step { grid-template-columns: 1fr; gap: 6px; }
+      .checklist { grid-template-columns: 1fr; }
+      .two-col-list { columns: 1; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .hero-card, .card, .timeline-card, .decision-card, .mini-card, .banner { box-shadow: none; }
+      .nav, .print-button { display: none; }
+      section { padding: 16px 0; }
+      .route-svg { min-height: 260px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <div class="hero">
+      <div class="hero-card">
+        <div class="eyebrow"><span class="dot"></span> Approved with v2 safety edits</div>
+        <h1>Escarpment Trail Backpacking Plan</h1>
+        <p class="lead">A north-to-south, two-night Catskills traverse designed around a Friday evening departure, car shuttle logistics, legal dispersed camping, and conservative decision gates for water, daylight, and group pace.</p>
+        <div class="status-row">
+          <span class="pill good">Aug 28–30, 2026</span>
+          <span class="pill good">23.9 mi traverse</span>
+          <span class="pill warn">4 L water capacity required</span>
+          <span class="pill stop">Cap group at 9 unless permitted</span>
+        </div>
+        <nav class="nav" aria-label="Page sections">
+          <a href="#verdict">Verdict</a>
+          <a href="#route">Route</a>
+          <a href="#timeline">Itinerary</a>
+          <a href="#gates">Decision Gates</a>
+          <a href="#water">Water</a>
+          <a href="#checklist">Checklist</a>
+        </nav>
+      </div>
+
+      <aside class="map-card">
+        <svg class="route-svg" viewBox="0 0 640 520" role="img" aria-label="Stylized north-to-south route map of the Escarpment Trail plan">
+          <defs>
+            <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="5" stdDeviation="5" flood-opacity="0.25" />
+            </filter>
+          </defs>
+          <path d="M102 65 C 178 87, 220 133, 260 175 S 335 252, 350 315 S 438 394, 520 452" fill="none" stroke="rgba(29,42,31,0.16)" stroke-width="32" stroke-linecap="round" />
+          <path d="M102 65 C 178 87, 220 133, 260 175 S 335 252, 350 315 S 438 394, 520 452" fill="none" stroke="#2f5f3a" stroke-width="11" stroke-linecap="round" stroke-dasharray="1 20" />
+
+          <g filter="url(#shadow)">
+            <circle cx="102" cy="65" r="19" fill="#d79c34" />
+            <circle cx="217" cy="133" r="15" fill="#2f5f3a" />
+            <circle cx="297" cy="215" r="15" fill="#c65f2b" />
+            <circle cx="350" cy="315" r="15" fill="#9f2d2d" />
+            <circle cx="438" cy="394" r="15" fill="#2f5e88" />
+            <circle cx="520" cy="452" r="19" fill="#d79c34" />
+          </g>
+
+          <g font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="800" fill="currentColor">
+            <text x="132" y="57">North Trailhead</text>
+            <text x="132" y="79" font-size="14" font-weight="650" opacity="0.72">NY-23 / East Windham</text>
+            <text x="238" y="126">Elm Ridge</text>
+            <text x="238" y="148" font-size="14" font-weight="650" opacity="0.72">Friday legal camp zone</text>
+            <text x="318" y="207">Batavia Kill</text>
+            <text x="318" y="229" font-size="14" font-weight="650" opacity="0.72">Water + bailout gate</text>
+            <text x="370" y="309">Blackhead</text>
+            <text x="370" y="331" font-size="14" font-weight="650" opacity="0.72">Main crux</text>
+            <text x="456" y="385">Stoppel Ridge</text>
+            <text x="456" y="407" font-size="14" font-weight="650" opacity="0.72">Saturday target zone</text>
+            <text x="232" y="468">South Finish: Schutt Road / North-South Lake</text>
+          </g>
+
+          <g opacity="0.42" stroke="currentColor" stroke-width="2">
+            <path d="M48 430 C125 390 120 330 190 300 C250 274 250 220 303 188" fill="none" />
+            <path d="M420 88 C500 130 520 210 590 246" fill="none" />
+            <path d="M56 210 C112 236 162 225 205 260" fill="none" />
+          </g>
+        </svg>
+        <div>
+          <p class="map-note"><strong>Map is schematic.</strong> Use NYS DEC maps, Caltopo/Gaia/AllTrails offline layers, and a paper backup for actual navigation.</p>
+          <button class="print-button" onclick="window.print()">Print / Save PDF</button>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="verdict">
+      <div class="banner">
+        <div>
+          <strong>Final assessment: go, with conservative execution.</strong>
+          <p style="margin: 6px 0 0; opacity: 0.92;">This is a strong plan for a fit group if the group starts early Saturday, carries enough water, respects camping rules, and treats Batavia Kill as the main go/no-go decision point.</p>
+        </div>
+        <div class="stamp">Go Plan</div>
+      </div>
+    </section>
+
+    <section id="route">
+      <div class="grid grid-4">
+        <div class="card">
+          <div class="metric">23.9 <small>mi</small></div>
+          <p class="muted">Full Escarpment Trail traverse from NY-23/East Windham to Schutt Road/North-South Lake.</p>
+        </div>
+        <div class="card">
+          <div class="metric">2 <small>nights</small></div>
+          <p class="muted">Friday short approach camp; Saturday long ridge day; Sunday finish.</p>
+        </div>
+        <div class="card">
+          <div class="metric">4 <small>L</small></div>
+          <p class="muted">Required personal water capacity for late-August dry ridge conditions.</p>
+        </div>
+        <div class="card">
+          <div class="metric">≤9</div>
+          <p class="muted">Recommended group cap unless a DEC group permit is obtained for 10+ people.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="grid grid-2">
+        <div class="card">
+          <h2>Plan Philosophy</h2>
+          <p>This version keeps the adventure intact while removing the fragile assumptions: late campground check-in, casual water access, vague dispersed camping zones, and an overly optimistic Saturday start.</p>
+          <ul class="two-col-list">
+            <li>Use a one-way car shuttle.</li>
+            <li>Start north and hike south.</li>
+            <li>Camp legally below 3,500 ft.</li>
+            <li>Stay 150 ft from trails, roads, and water.</li>
+            <li>Top off fully at Batavia Kill.</li>
+            <li>Treat Blackhead as the crux.</li>
+            <li>Finish Sunday with enough buffer for work Monday.</li>
+            <li>Use bear-safe food storage.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>Non-Negotiables</h2>
+          <div class="callout red">
+            <p><strong>No “we’ll figure it out at dusk” camping.</strong> Saturday’s campsite decision must happen while the group still has light, water, and energy.</p>
+          </div>
+          <br />
+          <div class="callout">
+            <p><strong>Batavia Kill is the key decision gate.</strong> If the group is slow, weather is bad, water is low, or anyone is struggling, stop there instead of committing to Blackhead.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="timeline">
+      <h2>Recommended Itinerary</h2>
+      <div class="timeline">
+        <article class="timeline-card">
+          <div class="day-head">
+            <div>
+              <div class="date">Friday, Aug 28, 2026</div>
+              <h3>Drive, shuttle, short night approach</h3>
+            </div>
+            <span class="tag blue">Setup Day</span>
+          </div>
+          <div class="day-body">
+            <div class="step">
+              <div class="time">5:30 PM</div>
+              <div>
+                <strong>Depart NJ / NYC area.</strong>
+                <p class="muted">Aim to leave immediately after work. This is still summer Friday traffic, even though it is not Labor Day weekend.</p>
+              </div>
+              <span class="tag">Drive</span>
+            </div>
+            <div class="step">
+              <div class="time">8:15 PM</div>
+              <div>
+                <strong>Arrive at southern finish: Schutt Road / North-South Lake area.</strong>
+                <p class="muted">Leave finish cars here if legal overnight parking is confirmed. Everyone consolidates into start-bound vehicles.</p>
+              </div>
+              <span class="tag blue">Shuttle</span>
+            </div>
+            <div class="step">
+              <div class="time">9:10 PM</div>
+              <div>
+                <strong>Drive to northern start: NY-23 / East Windham trailhead.</strong>
+                <p class="muted">Final pack check: headlamp on, water accessible, layers reachable, no loose food.</p>
+              </div>
+              <span class="tag blue">Shuttle</span>
+            </div>
+            <div class="step">
+              <div class="time">9:30–10:45 PM</div>
+              <div>
+                <strong>Hike a short distance toward Elm Ridge / legal dispersed camping zone.</strong>
+                <p class="muted">Goal is not mileage; goal is to get legally camped and sleep. Avoid pushing deep into unfamiliar terrain at night.</p>
+              </div>
+              <span class="tag red">Night Hiking</span>
+            </div>
+            <div class="step">
+              <div class="time">10:45 PM</div>
+              <div>
+                <strong>Camp below 3,500 ft, 150 ft from trail/road/water.</strong>
+                <p class="muted">Quiet camp. Simple dinner or no-cook snack. Bear-safe food storage before sleep.</p>
+              </div>
+              <span class="tag green">Camp</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="timeline-card">
+          <div class="day-head">
+            <div>
+              <div class="date">Saturday, Aug 29, 2026</div>
+              <h3>Long ridge day: Windham, Burnt Knob, Acra Point, Blackhead, Stoppel Ridge</h3>
+            </div>
+            <span class="tag red">Crux Day</span>
+          </div>
+          <div class="day-body">
+            <div class="step">
+              <div class="time">5:30 AM</div>
+              <div>
+                <strong>Wake, breakfast, break camp.</strong>
+                <p class="muted">Pack before eating if weather looks unstable. Everyone starts with full water.</p>
+              </div>
+              <span class="tag green">Start Prep</span>
+            </div>
+            <div class="step">
+              <div class="time">6:15–6:30 AM</div>
+              <div>
+                <strong>Begin hiking.</strong>
+                <p class="muted">This is the preferred start. 7:00 AM is the latest acceptable start, not the target.</p>
+              </div>
+              <span class="tag red">Hard Target</span>
+            </div>
+            <div class="step">
+              <div class="time">8:00–9:00 AM</div>
+              <div>
+                <strong>Windham High Peak area.</strong>
+                <p class="muted">Quick regroup, photos, snack. Do not let the morning turn into a long summit hang.</p>
+              </div>
+              <span class="tag">Ridge</span>
+            </div>
+            <div class="step">
+              <div class="time">11:00 AM–12:30 PM</div>
+              <div>
+                <strong>Burnt Knob / Acra Point section.</strong>
+                <p class="muted">Good place to check pace honestly. If anyone is already struggling here, choose the conservative option later.</p>
+              </div>
+              <span class="tag">Pace Check</span>
+            </div>
+            <div class="step">
+              <div class="time">1:00–2:30 PM</div>
+              <div>
+                <strong>Batavia Kill / Blackhead Range gate.</strong>
+                <p class="muted">Top off water. Eat. Decide whether to stop at Batavia Kill or commit to Blackhead and the Stoppel-ridge camp zone.</p>
+              </div>
+              <span class="tag red">Go / No-Go</span>
+            </div>
+            <div class="step">
+              <div class="time">3:00–5:30 PM</div>
+              <div>
+                <strong>Blackhead climb and descent.</strong>
+                <p class="muted">This is the main physical and safety crux. Keep the group together enough to manage slips, fatigue, and navigation.</p>
+              </div>
+              <span class="tag red">Crux</span>
+            </div>
+            <div class="step">
+              <div class="time">5:30–7:00 PM</div>
+              <div>
+                <strong>Find legal camp near the Milt’s Lookout / Stoppel-ridge zone.</strong>
+                <p class="muted">Do not assume the exact summit is the campsite. Choose a durable, legal spot below 3,500 ft and away from trail/water.</p>
+              </div>
+              <span class="tag green">Camp</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="timeline-card">
+          <div class="day-head">
+            <div>
+              <div class="date">Sunday, Aug 30, 2026</div>
+              <h3>Finish southbound to North-South Lake / Schutt Road</h3>
+            </div>
+            <span class="tag green">Finish Day</span>
+          </div>
+          <div class="day-body">
+            <div class="step">
+              <div class="time">6:30 AM</div>
+              <div>
+                <strong>Wake and break camp.</strong>
+                <p class="muted">Start early enough to avoid heat, crowds, and a stressful late finish.</p>
+              </div>
+              <span class="tag green">Start Prep</span>
+            </div>
+            <div class="step">
+              <div class="time">7:30 AM</div>
+              <div>
+                <strong>Begin hiking south.</strong>
+                <p class="muted">Expect rewarding viewpoints and a more social/crowded southern section as you near North-South Lake.</p>
+              </div>
+              <span class="tag">Hike</span>
+            </div>
+            <div class="step">
+              <div class="time">12:00–3:00 PM</div>
+              <div>
+                <strong>Finish at Schutt Road / North-South Lake area.</strong>
+                <p class="muted">Regroup, retrieve vehicles, change clothes, and eat before the drive home.</p>
+              </div>
+              <span class="tag green">Finish</span>
+            </div>
+            <div class="step">
+              <div class="time">3:30–7:00 PM</div>
+              <div>
+                <strong>Drive home.</strong>
+                <p class="muted">Built-in buffer preserves Monday work readiness even if the group finishes later than planned.</p>
+              </div>
+              <span class="tag blue">Return</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="gates">
+      <h2>Decision Gates</h2>
+      <div class="decision-grid">
+        <div class="decision-card">
+          <div class="label">Gate 1 — Friday 9:30 PM</div>
+          <h3>Can we safely night-hike to camp?</h3>
+          <p class="muted">Proceed only if everyone has a headlamp, navigation is loaded offline, weather is stable, and the group is not exhausted from the drive.</p>
+          <p><strong>If not:</strong> sleep near the trailhead or use a legal nearby lodging/camp option and start early Saturday.</p>
+        </div>
+        <div class="decision-card warn">
+          <div class="label">Gate 2 — Saturday 2:00–2:30 PM</div>
+          <h3>Are we ready to commit to Blackhead?</h3>
+          <p class="muted">Proceed only if water is full, weather is acceptable, the group is moving well, and there is enough daylight to clear the crux.</p>
+          <p><strong>If not:</strong> stop at/near Batavia Kill legal camping options and finish with a modified Sunday plan.</p>
+        </div>
+        <div class="decision-card stop">
+          <div class="label">Gate 3 — Saturday 5:30 PM</div>
+          <h3>Do we have legal camp before dark?</h3>
+          <p class="muted">Do not keep pushing just because the route is “almost there.” Find a legal, durable site while there is still light.</p>
+          <p><strong>If not:</strong> stop at the first legal option; do not wander off-trail in darkness looking for a perfect site.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="water">
+      <div class="grid grid-2">
+        <div class="card">
+          <h2>Water Plan</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Segment</th>
+                <th>Action</th>
+                <th>Risk</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Friday start → camp</td>
+                <td>Arrive already filled. Do not count on finding water at night.</td>
+                <td>Low if prepared</td>
+              </tr>
+              <tr>
+                <td>Saturday morning ridge</td>
+                <td>Start full; drink steadily; monitor heat and pace.</td>
+                <td>Moderate</td>
+              </tr>
+              <tr>
+                <td>Batavia Kill</td>
+                <td>Full refill and treatment. Everyone leaves with enough for climb, dinner, overnight, and Sunday morning.</td>
+                <td>Critical</td>
+              </tr>
+              <tr>
+                <td>Stoppel ridge camp</td>
+                <td>Assume dry camp. Cook and camp using carried water.</td>
+                <td>High if under-carried</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h2>Required Carry</h2>
+          <p><strong>Minimum personal capacity: 4 liters.</strong> A 3-liter bladder plus a 1-liter bottle is the simplest setup.</p>
+          <div class="callout">
+            <p>Late August can make the Escarpment feel much harder than the mileage suggests. Dry ridges plus group delays create most of the risk.</p>
+          </div>
+          <br />
+          <ul>
+            <li>Bring a primary filter plus backup chemical treatment.</li>
+            <li>Pre-mix electrolytes for at least one bottle.</li>
+            <li>Do not let the group leave Batavia Kill partially filled.</li>
+            <li>Use a visible “water check” before leaving every major stop.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Parking, Camping, and Group Rules</h2>
+      <div class="grid grid-3">
+        <div class="mini-card">
+          <h3>Parking</h3>
+          <p class="muted">Use the two-end shuttle: finish cars at Schutt Road / North-South Lake area, start cars at NY-23 / East Windham. Confirm current overnight rules before departure.</p>
+        </div>
+        <div class="mini-card">
+          <h3>Camping</h3>
+          <p class="muted">Dispersed camps must be below 3,500 ft and at least 150 ft from roads, trails, and water unless at a designated site.</p>
+        </div>
+        <div class="mini-card">
+          <h3>Group Size</h3>
+          <p class="muted">Keep the group at 9 or fewer unless a group permit is obtained. Ten or more people changes the administrative plan.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Bailout Options</h2>
+      <div class="card">
+        <table>
+          <thead>
+            <tr>
+              <th>Situation</th>
+              <th>Preferred Response</th>
+              <th>Why</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Friday arrival is very late</td>
+              <td>Do not force a long night hike; use the nearest legal sleep option and start early.</td>
+              <td>Night hiking plus shuttle fatigue is a bad way to begin.</td>
+            </tr>
+            <tr>
+              <td>Saturday group is behind before Batavia Kill</td>
+              <td>Stop at or near Batavia Kill legal camping options.</td>
+              <td>It avoids committing to Blackhead late in the day.</td>
+            </tr>
+            <tr>
+              <td>Storms or slick rock around Blackhead</td>
+              <td>Pause, reassess, and be willing to camp earlier.</td>
+              <td>The descent is not where the group should gamble.</td>
+            </tr>
+            <tr>
+              <td>Someone is injured or heat-stressed</td>
+              <td>Stop the group, treat the issue, redistribute weight, and exit by the safest known access point.</td>
+              <td>The route has limited quick exits; early intervention matters.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="checklist">
+      <h2>Pre-Trip Checklist</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Logistics</h3>
+          <div class="checklist">
+            <div class="check"><span class="box"></span><span>Confirm overnight parking rules for both trailheads.</span></div>
+            <div class="check"><span class="box"></span><span>Assign start cars and finish cars before departure day.</span></div>
+            <div class="check"><span class="box"></span><span>Cap group at 9 or obtain required group permit.</span></div>
+            <div class="check"><span class="box"></span><span>Share route map, GPX, and bailout plan with everyone.</span></div>
+            <div class="check"><span class="box"></span><span>Download offline maps on at least 3 phones.</span></div>
+            <div class="check"><span class="box"></span><span>Send home contact the route, cars, and expected return window.</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Personal Gear</h3>
+          <div class="checklist">
+            <div class="check"><span class="box"></span><span>4 L water capacity, not just 4 L carried at the start.</span></div>
+            <div class="check"><span class="box"></span><span>Headlamp plus backup battery.</span></div>
+            <div class="check"><span class="box"></span><span>Rain shell and warm layer.</span></div>
+            <div class="check"><span class="box"></span><span>Water filter plus backup treatment.</span></div>
+            <div class="check"><span class="box"></span><span>Bear canister or disciplined group food-storage system.</span></div>
+            <div class="check"><span class="box"></span><span>Blister kit, tape, and personal meds.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="card">
+        <h2>Leader Briefing Script</h2>
+        <p>“This is a go plan, but not a blind-push plan. We will start early Saturday, refill fully at Batavia Kill, and make a conservative decision before Blackhead. Nobody leaves Batavia Kill low on water. Nobody camps illegally. If the group slows down, we adjust the plan rather than racing darkness.”</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p><strong>Use this as a planning website, not a navigation source.</strong> Before departure, verify current DEC rules, parking status, water reports, weather, and any seasonal closures or advisories.</p>
+  </footer>
+</body>
+</html>
